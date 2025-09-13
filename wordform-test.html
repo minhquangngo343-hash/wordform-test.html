@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài kiểm tra Wordform</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: auto;
+      line-height: 1.6;
+    }
+    h2, h3 {
+      text-align: center;
+    }
+    input[type="text"] {
+      padding: 4px;
+      margin: 2px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 150px;
+    }
+    button {
+      padding: 8px 14px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #0073e6;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005bb5;
+    }
+    #timer {
+      font-size: 18px;
+      text-align: center;
+      color: red;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .warning {
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { color: red; }
+      50% { color: orange; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="intro">
+  <h2>BÀI KIỂM TRA WORDFORM</h2>
+  <p>⏰ Thời gian làm bài: <b>30 phút</b></p>
+  <div style="text-align:center;">
+    <button onclick="startQuiz()">👉 Làm bài ngay</button>
+  </div>
+</div>
+
+<div id="quiz" style="display:none;">
+  <h3>Bài làm</h3>
+  <p id="timer"></p>
+
+  <p>
+    It’s over 35 years since travel writer Dervala Murphy set off on her bike from Ireland and
+    arrived, several months later, in India. She’s been pedaling relentlessly ever since - not quite so
+    fast now that she’s nearly 70, but even more furiously as she sees countries from South America
+    to Asia despoiled by (1. MEDDLE) <input type="text" id="q1"> development and disfigured by western values.
+  </p>
+  <p>
+    Travel writing wasn’t a fashionable genre in the early 1960s; so, in describing her trip, Murphy
+    followed the solitary stars of two other (2. DAUNT) <input type="text" id="q2"> female wanderers whose work she admired: the Victorian Isabella Bird, and Freya Stark, who started writing in the 1930s. Since
+    then, she has continued to indulge her (3. SATIATE) <input type="text" id="q3"> appetite for travel and
+    adventure, and to delight her readers along the way.
+  </p>
+  <p>
+    Unlike other big names in travel writing Murphy has stayed true to the form: she doesn’t
+    intersperse her narratives with chunks of (4. TIRE) <input type="text" id="q4"> and self-indulgent
+    autobiography, and is (5. CONTEMPT) <input type="text" id="q5"> of authors who attempt to fire their
+    readers’ interest by starting their narrative with a dramatic incident in the middle of the jungle.
+  </p>
+  <p>
+    She just tells a straightforward tale of her (6. CIRCUIT) <input type="text" id="q6"> journeys, from day
+    one through to the last. The book Murphy is currently working on is about the Balkans. There are
+    prizes and penalties for aging authors. In Africa, her white hair earned her (7. BOUND)
+    <input type="text" id="q7"> respect; the Balkans were frustrating because local people felt an Irish grandmother
+    had no business being there. Usually the journey is relatively easy; the writing more (8. LABOR)
+    <input type="text" id="q8">. This time, both were tough going.
+  </p>
+
+  <button onclick="submitQuiz()">📤 Nộp bài</button>
+</div>
+
+<div id="result" style="display:none;"></div>
+
+<script>
+let timeLeft = 1800; // 30 phút = 1800 giây
+let timer;
+
+function startQuiz() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  startTimer();
+}
+
+function startTimer() {
+  timer = setInterval(() => {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    let timerDisplay = document.getElementById("timer");
+
+    timerDisplay.innerText = `⏳ Thời gian còn lại: ${minutes} phút ${seconds} giây`;
+
+    if (timeLeft <= 300) { // còn 5 phút
+      timerDisplay.classList.add("warning");
+    }
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+      clearInterval(timer);
+      alert("⏰ Hết giờ! Bài sẽ được nộp tự động.");
+      submitQuiz(true);
+    }
+  }, 1000);
+}
+
+function submitQuiz(auto=false) {
+  if (!auto) {
+    if (!confirm("Bạn chắc chắn muốn nộp bài?")) return;
+    clearInterval(timer);
+  }
+
+  const answers = {
+    q1: "meddlesome",
+    q2: "dauntless",
+    q3: "insatiable",
+    q4: "tiresome",
+    q5: "contemptuous",
+    q6: "circuitous",
+    q7: "boundless",
+    q8: "laborious"
+  };
+
+  let score = 0;
+  let explanation = "<h3>Kết quả & Giải thích</h3>";
+
+  for (let i=1; i<=8; i++) {
+    let userAns = document.getElementById("q"+i).value.trim().toLowerCase();
+    let correct = answers["q"+i];
+    if (userAns === correct) {
+      score++;
+      explanation += `<p><b>Câu ${i}:</b> ✔ ${userAns} (Đúng)</p>`;
+    } else {
+      explanation += `<p><b>Câu ${i}:</b> ❌ Bạn viết: ${userAns || "(trống)"} <br>✅ Đáp án: ${correct}</p>`;
+    }
+  }
+
+  explanation += `<h4>Điểm của bạn: ${score}/8</h4>`;
+
+  explanation += `
+  <h4>Giải thích chi tiết:</h4>
+  <ul>
+    <li><b>1. meddlesome</b>: hay quấy rầy → "meddlesome development" = sự phát triển bị xen vào, xâm lấn bởi giá trị phương Tây.</li>
+    <li><b>2. dauntless</b>: gan dạ, quyết tâm không sợ hãi.</li>
+    <li><b>3. insatiable</b>: không thể thỏa mãn nổi → "insatiable appetite for travel".</li>
+    <li><b>4. tiresome</b>: sự mệt mỏi, điều gây cáu gắt.</li>
+    <li><b>5. contemptuous</b>: khinh thường → "be contemptuous of".</li>
+    <li><b>6. circuitous</b>: vòng vèo, đường vòng.</li>
+    <li><b>7. boundless</b>: vô bờ bến → "boundless respect".</li>
+    <li><b>8. laborious</b>: khó nhọc, gian khổ.</li>
+  </ul>
+  `;
+
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML = explanation;
+}
+</script>
+</body>
+</html>
